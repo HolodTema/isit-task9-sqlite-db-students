@@ -1,6 +1,27 @@
 import sqlite3
 
 
+def request_count_students(cursor):
+    print("1. Count all the students:")
+    cursor.execute("""
+        SELECT COUNT(*) FROM students;
+    """)
+    print(cursor.fetchone())
+    print()
+
+
+def request_count_students_by_direction(cursor):
+    print("2. Count students by directions:")
+    cursor.execute("""
+        SELECT studying_directions.name, COUNT(students.id) FROM students
+            INNER JOIN studying_directions ON 
+                students.studying_direction_id = studying_directions.id
+            GROUP BY studying_direction_id;
+    """)
+    print(cursor.fetchall())
+    print()
+
+
 def main():
     connection = sqlite3.connect("students.db")
     cursor = connection.cursor()
@@ -106,7 +127,10 @@ def main():
         """,
         students
     )
-
+    
+    # DB requests
+    request_count_students(cursor)
+    request_count_students_by_direction(cursor)
 
 
 
