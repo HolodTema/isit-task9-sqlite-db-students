@@ -46,6 +46,7 @@ def main():
     studying_levels = []
     studying_directions = []
     studying_types = []
+    students = []
 
     with open("./data/studying_levels.txt") as f:
         for level in f:
@@ -66,6 +67,16 @@ def main():
             name = name.strip()
             studying_types += [(id, name)]
 
+    with open("./data/students.txt") as f:
+        for student in f:
+            # id, level_id, dir_id, type_id, surname, first_name, last_name, average_score = student.split(" ")
+            list_student = student.split(" ")
+            # surname = surname.strip()
+            # first_name = first_name.strip()
+            # last_name = last_name.strip()
+            list_student[7] = list_student[7].strip()
+            students += [tuple(list_student)]
+
 
     cursor.executemany(
         "INSERT OR IGNORE INTO studying_levels (id, name) VALUES (?, ?)",
@@ -80,8 +91,22 @@ def main():
         "INSERT OR IGNORE INTO studying_types (id, name) VALUES (?, ?)",
         studying_types
     )
+    cursor.executemany("""
+        INSERT OR IGNORE INTO students (id,
+                                        studying_level_id,
+                                        studying_direction_id,
+                                        studying_type_id,
+                                        surname,
+                                        first_name,
+                                        last_name,
+                                        average_score
+                                        ) VALUES (
+                                        ?, ?, ?, ?, ?, ?, ?, ?
+                                        )
+        """,
+        students
+    )
 
-    
 
 
 
