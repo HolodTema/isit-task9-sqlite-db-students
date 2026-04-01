@@ -44,14 +44,46 @@ def main():
     """)
     
     studying_levels = []
+    studying_directions = []
+    studying_types = []
+
     with open("./data/studying_levels.txt") as f:
         for level in f:
             id, name = level.split(" ")
             name = name.strip()
             studying_levels += [(id, name)]
 
-    print(studying_levels)
-       
+    studying_directions = []
+    with open("./data/studying_directions.txt") as f:
+        for direction in f:
+            id, name = direction.split(" ")
+            name = name.strip()
+            studying_directions += [(id, name)]
+
+    with open("./data/studying_types.txt") as f:
+        for studying_type in f:
+            id, name = studying_type.split(" ")
+            name = name.strip()
+            studying_types += [(id, name)]
+
+
+    cursor.executemany(
+        "INSERT OR IGNORE INTO studying_levels (id, name) VALUES (?, ?)",
+        studying_levels
+    )
+    cursor.executemany(
+        "INSERT OR IGNORE INTO studying_directions (id, name) VALUES (?, ?)",
+        studying_directions
+    )
+
+    cursor.executemany(
+        "INSERT OR IGNORE INTO studying_types (id, name) VALUES (?, ?)",
+        studying_types
+    )
+
+    
+
+
 
 
 
