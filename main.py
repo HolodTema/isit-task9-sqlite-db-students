@@ -42,6 +42,15 @@ def main():
             name TEXT NOT NULL
         );
     """)
+    
+    studying_levels = []
+    with open("./data/studying_levels.txt") as f:
+        for level in f:
+            id, name = level.split(" ")
+            name = name.strip()
+            studying_levels += [(id, name)]
+
+    print(studying_levels)
        
 
 
