@@ -69,7 +69,47 @@ def request_average_score_by_direction_level_type(cursor):
             GROUP BY students.studying_type_id
     """)
     print(cursor.fetchall())
+    print()
 
+
+def request_five_best_students_by_average_score(cursor):
+    print("6. Get five the best students of Прикладная информатика, очная форма обучения by their average score:")
+    print("Format: id, ФИО, average_score")
+    cursor.execute("""
+        SELECT students.id, students.surname, students.first_name, students.last_name, students.average_score FROM students
+            INNER JOIN studying_directions ON
+                students.studying_direction_id = studying_directions.id
+            INNER JOIN studying_types ON 
+                students.studying_type_id = studying_types.id
+            WHERE studying_directions.name = "Прикладная_информатика" AND studying_types.name = "очная"
+            ORDER BY students.average_score DESC
+            LIMIT 5
+    """)
+    print(cursor.fetchall())
+    print()
+
+
+def request_how_many_same_surname(cursor):
+    print("7. Count how many same-surname students:")
+    cursor.execute("""
+        SELECT surname, COUNT(*) as count FROM students
+        GROUP BY surname
+        HAVING count > 1
+        ORDER BY count DESC;
+    """)
+    print(cursor.fetchall())
+    print()
+
+
+def request_how_many_namesakes(cursor):
+    print("8. Count how many namesakes students (полные тезки):")
+    cursor.execute("""
+        SELECT surname, first_name, last_name, COUNT(*) as count FROM students
+        GROUP BY surname, first_name, last_name
+        HAVING count > 1
+        ORDER BY count DESC
+    """)
+    print(cursor.fetchall())
     print()
 
 
@@ -190,7 +230,12 @@ def main():
     request_max_min_average_score_by_direction(cursor)
     # 5
     request_average_score_by_direction_level_type(cursor)
-
+    # 6
+    request_five_best_students_by_average_score(cursor)
+    # 7
+    request_how_many_same_surname(cursor)
+    # 8
+    request_how_many_namesakes(cursor)
 
 
 
