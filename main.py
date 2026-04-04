@@ -16,9 +16,60 @@ def request_count_students_by_direction(cursor):
         SELECT studying_directions.name, COUNT(students.id) FROM students
             INNER JOIN studying_directions ON 
                 students.studying_direction_id = studying_directions.id
-            GROUP BY studying_direction_id;
+            GROUP BY students.studying_direction_id;
     """)
     print(cursor.fetchall())
+    print()
+
+
+def request_count_students_by_type(cursor):
+    print("3. Count students by types (очно, заочно и тд):")
+    cursor.execute("""
+        SELECT studying_types.name, COUNT(students.id) FROM students
+            INNER JOIN studying_types ON 
+                students.studying_type_id = studying_types.id
+            GROUP BY students.studying_type_id
+    """)
+    print(cursor.fetchall())
+    print()
+
+
+def request_max_min_average_score_by_direction(cursor):
+    print("4. Max, min, average score of students by directions:")
+    cursor.execute("""
+        SELECT studying_directions.name, MAX(students.average_score), MIN(students.average_score), AVG(students.average_score) FROM students
+            INNER JOIN studying_directions ON 
+                students.studying_direction_id = studying_directions.id
+            GROUP BY students.studying_direction_id
+    """)
+    print(cursor.fetchall())
+    print()
+
+
+def request_average_score_by_direction_level_type(cursor):
+    print("5. Average score of students by directions, levels, types of studying:")
+    cursor.execute("""
+        SELECT studying_directions.name, AVG(students.average_score) FROM students
+            INNER JOIN studying_directions ON
+                students.studying_direction_id = studying_directions.id
+            GROUP BY students.studying_direction_id
+    """)
+    print(cursor.fetchall())
+    cursor.execute("""
+        SELECT studying_levels.name, AVG(students.average_score) FROM students
+            INNER JOIN studying_levels ON
+                students.studying_level_id = studying_levels.id
+            GROUP BY students.studying_level_id
+    """)
+    print(cursor.fetchall())
+    cursor.execute("""
+        SELECT studying_types.name, AVG(students.average_score) FROM students
+            INNER JOIN studying_types ON
+                students.studying_type_id = studying_types.id
+            GROUP BY students.studying_type_id
+    """)
+    print(cursor.fetchall())
+
     print()
 
 
@@ -129,9 +180,16 @@ def main():
     )
     
     # DB requests
+    # 1
     request_count_students(cursor)
+    # 2
     request_count_students_by_direction(cursor)
-
+    # 3
+    request_count_students_by_type(cursor)
+    # 4
+    request_max_min_average_score_by_direction(cursor)
+    # 5
+    request_average_score_by_direction_level_type(cursor)
 
 
 
